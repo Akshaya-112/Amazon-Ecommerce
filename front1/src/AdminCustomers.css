@@ -1,0 +1,83 @@
+
+
+/* ADMIN CUSTOMER MANAGEMENT */
+
+.admin-customers-container {
+  width: 95%;
+  max-width: 1500px;
+  margin: 40px auto;
+  padding: 30px;
+  box-sizing: border-box;
+  background: white;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.admin-customers-container h2 {
+  margin-bottom: 25px;
+}
+
+.customers-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+}
+
+.customers-table th {
+  background: #232f3e;
+  color: white;
+  padding: 18px;
+}
+
+.customers-table td {
+  color: red;
+  padding: 18px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.customers-table tbody tr:nth-child(odd) {
+  background: #f0f5fa;
+}
+
+.customers-table tbody tr:hover {
+  background: #dcecff;
+}
+
+/* CUSTOMER SEARCH */
+
+.customer-search {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px;
+  margin-bottom: 25px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+/* BLOCK AND UNBLOCK BUTTONS */
+
+.block-customer-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.unblock-customer-btn {
+  background: #15803d;
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.block-customer-btn:disabled,
+.unblock-customer-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,45 @@
+
+/* ADMIN PAYMENT MANAGEMENT */
+
+.admin-payments-container {
+  width: 95%;
+  max-width: 1500px;
+  margin: 40px auto;
+  padding: 30px;
+  box-sizing: border-box;
+  background: white;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.admin-payments-container h2 {
+  margin-bottom: 25px;
+  color: #232f3e;
+}
+
+.payments-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.payments-table th {
+  background: #232f3e;
+  color: white;
+  padding: 18px;
+}
+
+.payments-table td {
+  color: #c00000;
+  padding: 18px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.payments-table tbody tr:nth-child(odd) {
+  background: #f0f5fa;
+}
+
+.payments-table tbody tr:hover {
+  background: #dcecff;
+}

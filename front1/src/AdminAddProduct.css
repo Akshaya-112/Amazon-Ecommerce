@@ -1,0 +1,82 @@
+
+/* ADMIN PRODUCT FORM */
+
+.admin-form-container {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border: 3px solid #232f3e;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.admin-form-container h2 {
+  text-align: center;
+  color: #000000;
+  background-color: #f3a847;
+  padding: 20px;
+  border-radius: 6px;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+.admin-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-form-container label {
+  display: block;
+  text-align: left;
+  font-weight: bold;
+  color: #232f3e;
+  font-size: 15px;
+  margin-bottom: -10px;
+}
+
+.admin-form-container input,
+.admin-form-container textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 5px 0;
+  background-color: white;
+  color: #222222;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+}
+
+.admin-form-container input::placeholder,
+.admin-form-container textarea::placeholder {
+  color: #666666;
+  opacity: 1;
+}
+
+.admin-form-container input:focus,
+.admin-form-container textarea:focus {
+  border: 2px solid #f3a847;
+}
+
+.admin-form-container textarea {
+  min-height: 90px;
+}
+
+.admin-form-container button {
+  padding: 14px;
+  background-color: #ffd814;
+  color: #111111;
+  border: 1px solid #fcd200;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-form-container button:hover {
+  background-color: #f7ca00;
+}

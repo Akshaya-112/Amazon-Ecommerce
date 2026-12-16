@@ -1,15 +1,18 @@
 
+import "./AdminAddProduct.css";
 import { useState } from "react";
 
 function AdminAddProduct({ onProductAdded }) {
-  const [product, setProduct] = useState({
+  const initialProduct = {
     name: "",
     description: "",
     price: "",
     stockQuantity: "",
-    imageUrl: ""
-  });
+    imageUrl: "",
+    category: ""
+  };
 
+  const [product, setProduct] = useState(initialProduct);
   const [message, setMessage] = useState("");
 
   const handleChange = (e) => {
@@ -34,7 +37,8 @@ function AdminAddProduct({ onProductAdded }) {
           description: product.description,
           price: Number(product.price),
           stockQuantity: Number(product.stockQuantity),
-          imageUrl: product.imageUrl
+          imageUrl: product.imageUrl,
+          category: product.category
         })
       });
 
@@ -45,55 +49,87 @@ function AdminAddProduct({ onProductAdded }) {
       const savedProduct = await response.json();
 
       setMessage("Product added successfully!");
-
-      setProduct({
-        name: "",
-        description: "",
-        price: "",
-        stockQuantity: "",
-        imageUrl: ""
-      });
+      setProduct({ ...initialProduct });
 
       if (onProductAdded) {
         onProductAdded(savedProduct);
       }
     } catch (error) {
-      console.error(error);
+      console.error("Error:", error);
       setMessage("Failed to add product. Please check the backend.");
     }
   };
 
   return (
-    <div style={{ padding: "25px", maxWidth: "500px" }}>
+    <div className="admin-form-container">
       <h2>Admin - Add Product</h2>
 
       <form onSubmit={handleSubmit}>
-        <input type="text" name="name" placeholder="Product Name"
-          value={product.name} onChange={handleChange} required />
+        <label>Product Name</label>
+        <input
+          type="text"
+          name="name"
+          placeholder="Enter product name"
+          value={product.name}
+          onChange={handleChange}
+          required
+        />
 
-        <br /><br />
+        <label>Product Description</label>
+        <textarea
+          name="description"
+          placeholder="Enter product description"
+          value={product.description}
+          onChange={handleChange}
+          required
+        />
 
-        <textarea name="description" placeholder="Product Description"
-          value={product.description} onChange={handleChange} required />
+        <label>Product Category</label>
+        <select
+          name="category"
+          value={product.category}
+          onChange={handleChange}
+          required
+        >
+          <option value="">Select Category</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Home">Home</option>
+          <option value="Books">Books</option>
+        </select>
 
-        <br /><br />
+        <label>Product Price (₹)</label>
+        <input
+          type="number"
+          name="price"
+          placeholder="Enter product price"
+          value={product.price}
+          onChange={handleChange}
+          min="0"
+          step="0.01"
+          required
+        />
 
-        <input type="number" name="price" placeholder="Product Price"
-          value={product.price} onChange={handleChange}
-          min="0" step="0.01" required />
+        <label>Stock Quantity</label>
+        <input
+          type="number"
+          name="stockQuantity"
+          placeholder="Enter stock quantity"
+          value={product.stockQuantity}
+          onChange={handleChange}
+          min="0"
+          required
+        />
 
-        <br /><br />
-
-        <input type="number" name="stockQuantity" placeholder="Stock Quantity"
-          value={product.stockQuantity} onChange={handleChange}
-          min="0" required />
-
-        <br /><br />
-
-        <input type="url" name="imageUrl" placeholder="Product Image URL"
-          value={product.imageUrl} onChange={handleChange} required />
-
-        <br /><br />
+        <label>Product Image URL</label>
+        <input
+          type="url"
+          name="imageUrl"
+          placeholder="Paste product image URL"
+          value={product.imageUrl}
+          onChange={handleChange}
+          required
+        />
 
         <button type="submit">Add Product</button>
       </form>

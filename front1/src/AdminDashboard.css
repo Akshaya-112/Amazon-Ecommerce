@@ -1,0 +1,147 @@
+
+.admin-dashboard {
+  width: 95%;
+  max-width: 1500px;
+  margin: 35px auto;
+  padding: 25px;
+  box-sizing: border-box;
+  background: #f5f7fa;
+  border-radius: 10px;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.dashboard-heading h2 {
+  color: #232f3e;
+  margin: 0 0 8px;
+}
+
+.dashboard-heading p {
+  color: #666;
+  margin: 0;
+}
+
+.dashboard-refresh-btn {
+  background: #ff9900;
+  color: #232f3e;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dashboard-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 25px;
+  border-radius: 9px;
+  border-left: 5px solid #ff9900;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h3 {
+  color: #555;
+  font-size: 16px;
+  margin: 0 0 15px;
+}
+
+.dashboard-card p {
+  color: #232f3e;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.revenue-card {
+  border-left-color: #15803d;
+}
+
+.dashboard-note {
+  background: white;
+  padding: 22px;
+  margin-top: 28px;
+  border-radius: 8px;
+}
+
+.dashboard-note h3 {
+  color: #232f3e;
+}
+
+.dashboard-note p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.dashboard-error {
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+.dashboard-loading {
+  color: #555;
+  padding: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .dashboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.order-report {
+  background: white;
+  padding: 22px;
+  margin-top: 25px;
+  border-radius: 8px;
+}
+
+.order-report h3 {
+  color: #232f3e;
+  margin-bottom: 20px;
+}
+
+.order-report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.order-report-card {
+  background: #f5f7fa;
+  padding: 18px;
+  text-align: center;
+  border-radius: 7px;
+  border-bottom: 4px solid #ff9900;
+}
+
+.order-report-card h4 {
+  color: #555;
+  font-size: 14px;
+}
+
+.order-report-card p {
+  color: #232f3e;
+  font-size: 25px;
+  font-weight: bold;
+  margin: 10px 0 0;
+}

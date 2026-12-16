@@ -1,3 +1,4 @@
+
 package com.amazon.order.client;
 
 import com.amazon.order.dto.ProductDto;
@@ -19,7 +20,7 @@ public class ProductClient {
         this.restClientBuilder = restClientBuilder;
     }
 
-    // 1. Get product details
+    // Get product details
     public ProductDto getProductById(Long productId) {
 
         String productServiceUrl = discoveryClient
@@ -37,9 +38,8 @@ public class ProductClient {
                 .retrieve()
                 .body(ProductDto.class);
     }
-    
 
-    // 2. Reduce product stock
+    // Reduce product stock
     public void reduceStock(Long productId, int quantity) {
 
         String productServiceUrl = discoveryClient
@@ -59,4 +59,23 @@ public class ProductClient {
                 .body(String.class);
     }
 
+    // Restore product stock when an order is cancelled
+    public void restoreStock(Long productId, int quantity) {
+
+        String productServiceUrl = discoveryClient
+                .getInstances("PRODUCT-SERVICE")
+                .stream()
+                .findFirst()
+                .map(instance -> instance.getUri().toString())
+                .orElseThrow(() ->
+                        new RuntimeException("Product Service is not available"));
+
+        restClientBuilder
+                .build()
+                .put()
+                .uri(productServiceUrl + "/products/" + productId
+                        + "/restore-stock?quantity=" + quantity)
+                .retrieve()
+                .body(ProductDto.class);
+    }
 }

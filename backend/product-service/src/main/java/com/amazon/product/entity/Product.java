@@ -1,3 +1,4 @@
+
 package com.amazon.product.entity;
 
 import jakarta.persistence.Entity;
@@ -17,6 +18,7 @@ public class Product {
     private double price;
     private int stockQuantity;
     private String imageUrl;
+    private String category;
 
     public Product() {
     }
@@ -28,6 +30,7 @@ public class Product {
     public void setId(Long id) {
         this.id = id;
     }
+
     public String getImageUrl() {
         return imageUrl;
     }
@@ -66,5 +69,13 @@ public class Product {
 
     public void setStockQuantity(int stockQuantity) {
         this.stockQuantity = stockQuantity;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 }

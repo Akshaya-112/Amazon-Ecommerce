@@ -1,3 +1,4 @@
+
 package com.amazon.order.entity;
 
 import jakarta.persistence.Entity;
@@ -18,17 +19,22 @@ public class Order {
 
     private Long productId;
 
+    // Product snapshot saved with the order
+    private String productName;
+
+    private String productImageUrl;
+
+    private double productPrice;
+
     private int quantity;
 
     private double totalPrice;
 
     private String status;
 
-    // Default constructor
     public Order() {
     }
 
-    // Getters and Setters
     public Long getId() {
         return id;
     }
@@ -51,6 +57,30 @@ public class Order {
 
     public void setProductId(Long productId) {
         this.productId = productId;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public String getProductImageUrl() {
+        return productImageUrl;
+    }
+
+    public void setProductImageUrl(String productImageUrl) {
+        this.productImageUrl = productImageUrl;
+    }
+
+    public double getProductPrice() {
+        return productPrice;
+    }
+
+    public void setProductPrice(double productPrice) {
+        this.productPrice = productPrice;
     }
 
     public int getQuantity() {

@@ -1,155 +1,74 @@
 
-import { useState, useEffect } from "react";
-import AdminAddProduct from "./AdminAddProduct";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import CustomerHome from "./CustomerHome";
+import CustomerProductDetails from "./CustomerProductDetails";
+import CustomerCart from "./CustomerCart";
+import CustomerOrders from "./CustomerOrders";
+import AdminPanel from "./AdminPanel";
+
+import Login from "./Login";
+import Signup from "./Signup";
+
 import "./App.css";
-import "./App.css";
+
+// Protect customer pages
+function ProtectedRoute({ children }) {
+  const customer = sessionStorage.getItem("customer");
+
+  if (!customer) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
 
 function App() {
-  const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [search, setSearch] = useState("");
-
-  // Get products from Spring Boot backend
-  useEffect(() => {
-    fetch("/product-service/products")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch products");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setProducts(data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-        setError("Unable to load products. Please check your backend.");
-        setLoading(false);
-      });
-  }, []);
-
-  // Add product to cart
-  const addToCart = (product) => {
-    setCart((previousCart) => [...previousCart, product]);
-  };
-
-  // Search products
-  const filteredProducts = products.filter((product) =>
-    product.name?.toLowerCase().includes(search.toLowerCase())
-  );
-
   return (
-    <div>
-      {/* Navbar */}
-      <nav className="navbar">
-        <h2>amazon</h2>
+    <BrowserRouter>
+      <Routes>
 
-        <div>
-          <p>Deliver to</p>
-          <strong>India</strong>
-        </div>
+        {/* Customer Home */}
+        <Route path="/" element={<CustomerHome />} />
 
-        <input
-          type="text"
-          placeholder="Search products"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+        {/* Product Details */}
+        <Route
+          path="/product/:id"
+          element={<CustomerProductDetails />}
         />
 
-        <div>
-          <p>Hello, sign in</p>
-          <strong>Account & Lists</strong>
-        </div>
+        {/* Protected Customer Cart */}
+        <Route
+          path="/cart"
+          element={
+            <ProtectedRoute>
+              <CustomerCart />
+            </ProtectedRoute>
+          }
+        />
 
-        <div>
-          <p>Returns</p>
-          <strong>& Orders</strong>
-        </div>
+        {/* Protected Customer Orders */}
+        <Route
+          path="/orders"
+          element={
+            <ProtectedRoute>
+              <CustomerOrders />
+            </ProtectedRoute>
+          }
+        />
 
-        <div>
-          <strong>Cart ({cart.length})</strong>
-        </div>
-      </nav>
+        {/* Login and Signup */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
 
-      {/* Sub Navbar */}
-      <div className="sub-navbar">
-        <span>☰ All</span>
-        <span>Today's Deals</span>
-        <span>Customer Service</span>
-        <span>Registry</span>
-        <span>Gift Cards</span>
-        <span>Sell</span>
-      </div>
+        {/* Admin */}
+        <Route path="/admin" element={<AdminPanel />} />
 
-      {/* Hero Banner */}
-      <div className="hero">
-        <h1>Welcome to Amazon</h1>
-        <p>Discover amazing products at great prices</p>
-      </div>
+        {/* Invalid URL */}
+        <Route path="*" element={<Navigate to="/" />} />
 
-      {/* Admin Add Product */}
-      <AdminAddProduct
-        onProductAdded={(newProduct) => {
-          setProducts((previousProducts) => [
-            ...previousProducts,
-            newProduct
-          ]);
-        }}
-      />
-
-      {/* Products Section */}
-      <div className="products-section">
-        <h2>Our Products</h2>
-
-        {loading && <p>Loading products...</p>}
-
-        {error && <p>{error}</p>}
-
-        {!loading && !error && filteredProducts.length === 0 && (
-          <p>No products found.</p>
-        )}
-
-        <div className="products-container">
-          {filteredProducts.map((product) => (
-            <div className="product-card" key={product.id}>
-
-              {/* Product Image */}
-              <div className="product-image">
-                {product.imageUrl ? (
-                  <img
-                    src={product.imageUrl}
-                    alt={product.name}
-                    style={{
-                      width: "100%",
-                      height: "180px",
-                      objectFit: "contain"
-                    }}
-                  />
-                ) : (
-                  <span>📦</span>
-                )}
-              </div>
-
-              <h3>{product.name}</h3>
-
-              <p>{product.description}</p>
-
-              <h3>₹{product.price}</h3>
-
-              <p>Available Stock: {product.stockQuantity}</p>
-
-              <button onClick={() => addToCart(product)}>
-                Add to Cart
-              </button>
-
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

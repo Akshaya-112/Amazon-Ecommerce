@@ -1,0 +1,73 @@
+
+/* ADMIN ORDERS */
+
+.admin-orders-container {
+  width: 95%;
+  max-width: 1500px;
+  margin: 40px auto;
+  padding: 30px;
+  box-sizing: border-box;
+  background: white;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.admin-orders-container h2 {
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.orders-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 18px 25px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.orders-table th {
+  background: #232f3e;
+  color: white;
+}
+
+.orders-table td {
+  border-bottom: 1px solid #ddd;
+}
+
+.orders-table tbody td {
+  color: red !important;
+}
+
+.orders-table tbody td:last-child {
+  color: red !important;
+  font-weight: bold;
+}
+
+/* STATUS DROPDOWN */
+
+.orders-table select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: white;
+  color: #c00000;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 140px;
+}
+
+.orders-table select:focus {
+  outline: 2px solid #ff9900;
+}
+
+.orders-table select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

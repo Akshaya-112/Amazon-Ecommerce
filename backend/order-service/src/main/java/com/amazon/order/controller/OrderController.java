@@ -2,9 +2,9 @@
 package com.amazon.order.controller;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.web.bind.annotation.PutMapping;
-
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -57,9 +57,35 @@ public class OrderController {
     public void deleteOrder(@PathVariable Long id) {
         orderService.deleteOrder(id);
     }
-    
+
+    // Mark order as paid
     @PutMapping("/{id}/pay")
     public Order markOrderPaid(@PathVariable Long id) {
         return orderService.markOrderPaid(id);
     }
+
+    // Admin: Update order status
+    @PutMapping("/{id}/status")
+    public Order updateOrderStatus(
+            @PathVariable Long id,
+            @RequestBody Map<String, String> request) {
+
+        String status = request.get("status");
+
+        return orderService.updateOrderStatus(id, status);
+    }
+
+    // Customer: Cancel order
+    @PutMapping("/{id}/cancel")
+    public Order cancelOrder(@PathVariable Long id) {
+        return orderService.cancelOrder(id);
+ 
+    
+    }
+    @DeleteMapping
+    public void deleteAllOrders() {
+        orderService.deleteAllOrders();
+    }
+    
+    
 }
